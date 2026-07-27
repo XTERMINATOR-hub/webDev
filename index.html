@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveMatch - Find Your Perfect Match</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">💕 LoveMatch</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#browse">Browse</a></li>
+                <li><a href="#messages" onclick="openMessagesSection()">Messages</a></li>
+                <li><a href="#matches">Matches</a></li>
+                <li><a href="#login" class="btn-login">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Find Your Perfect Match</h1>
+            <p>Connect with people who share your interests and values</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollTo('signup')">Get Started</button>
+                <button class="btn btn-secondary">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Browse Profiles Section -->
+    <section id="browse" class="browse-section">
+        <div class="container">
+            <h2>Browse Profiles</h2>
+            <div class="profiles-grid" id="profilesGrid">
+                <!-- Profiles will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sign Up Section -->
+    <section id="signup" class="signup-section">
+        <div class="container">
+            <h2>Create Your Profile</h2>
+            <form class="signup-form" id="signupForm">
+                <input type="text" placeholder="First Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="password" placeholder="Password" required>
+                <input type="text" placeholder="Age" required>
+                <select required>
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+                <textarea placeholder="Tell us about yourself..." rows="4"></textarea>
+                <button type="submit" class="btn btn-primary">Create Profile</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Matches Section -->
+    <section id="matches" class="matches-section">
+        <div class="container">
+            <h2>Your Matches</h2>
+            <div class="matches-list" id="matchesList">
+                <!-- Matches will be displayed here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Messages Section (Modal/Popup) -->
+    <div id="messagesModal" class="messages-modal" style="display: none;">
+        <div class="messages-container">
+            <div class="messages-header">
+                <h2>💬 Messages</h2>
+                <button class="close-btn" onclick="closeMessages()">&times;</button>
+            </div>
+            
+            <div class="messages-content">
+                <!-- Conversations List -->
+                <div class="conversations-list" id="conversationsList">
+                    <!-- Conversations will be loaded here -->
+                </div>
+
+                <!-- Chat Window -->
+                <div class="chat-window" id="chatWindow" style="display: none;">
+                    <div class="chat-header" id="chatHeader">
+                        <button class="back-btn" onclick="backToConversations()">← Back</button>
+                        <h3 id="chatPartnerName">Chat</h3>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages will be loaded here -->
+                    </div>
+
+                    <div class="chat-input-area">
+                        <input type="text" id="messageInput" placeholder="Type a message..." class="message-input">
+                        <button onclick="sendMessage()" class="send-btn">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 LoveMatch. All rights reserved.</p>
+            <p>Your privacy matters | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

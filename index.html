@@ -14,7 +14,7 @@
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#browse">Browse</a></li>
-                <li><a href="#messages" onclick="openMessagesSection()">Messages</a></li>
+                <li><a href="#" onclick="openMessagesSection(); return false;">Messages</a></li>
                 <li><a href="#matches">Matches</a></li>
                 <li><a href="#login" class="btn-login">Login</a></li>
             </ul>
@@ -79,7 +79,7 @@
         <div class="messages-container">
             <div class="messages-header">
                 <h2>💬 Messages</h2>
-                <button class="close-btn" onclick="closeMessages()">&times;</button>
+                <button class="close-btn" onclick="closeMessages()" type="button">&times;</button>
             </div>
             
             <div class="messages-content">
@@ -91,7 +91,7 @@
                 <!-- Chat Window -->
                 <div class="chat-window" id="chatWindow" style="display: none;">
                     <div class="chat-header" id="chatHeader">
-                        <button class="back-btn" onclick="backToConversations()">← Back</button>
+                        <button class="back-btn" onclick="backToConversations()" type="button">← Back</button>
                         <h3 id="chatPartnerName">Chat</h3>
                     </div>
 
@@ -101,7 +101,7 @@
 
                     <div class="chat-input-area">
                         <input type="text" id="messageInput" placeholder="Type a message..." class="message-input">
-                        <button onclick="sendMessage()" class="send-btn">Send</button>
+                        <button onclick="sendMessage()" class="send-btn" type="button">Send</button>
                     </div>
                 </div>
             </div>

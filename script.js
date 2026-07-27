@@ -78,9 +78,9 @@ const matches = [
     }
 ];
 
-// Conversations data (storing messages)
+// Conversations data (storing messages) - using string keys to match
 const conversations = {
-    101: {
+    "101": {
         name: "Alex",
         emoji: "👨",
         messages: [
@@ -89,7 +89,7 @@ const conversations = {
             { sender: "Alex", text: "That's awesome! Would love to grab coffee sometime 😊", time: "10:35 AM" }
         ]
     },
-    102: {
+    "102": {
         name: "James",
         emoji: "👨‍💼",
         messages: [
@@ -97,7 +97,7 @@ const conversations = {
             { sender: "You", text: "Hello James!", time: "9:20 AM" }
         ]
     },
-    103: {
+    "103": {
         name: "Michael",
         emoji: "👨‍🎤",
         messages: [
@@ -156,7 +156,7 @@ function loadMatches() {
                 <p>${match.location}</p>
                 <p class="match-compatibility">Compatibility: ${match.compatibility}</p>
             </div>
-            <button class="match-message-btn" onclick="openChat(${match.id}, '${match.name}')">💬 Message</button>
+            <button class="match-message-btn" onclick="openMessagesSection(); setTimeout(() => openChat('${match.id}', '${match.name}'), 100)">💬 Message</button>
         `;
         matchesList.appendChild(matchCard);
     });
@@ -352,6 +352,7 @@ function scrollTo(sectionId) {
 // Allow Enter key to send messages
 document.addEventListener('keypress', function(e) {
     if (e.key === 'Enter' && e.target.id === 'messageInput') {
+        e.preventDefault();
         sendMessage();
     }
 });
